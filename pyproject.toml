@@ -1,0 +1,65 @@
+[project]
+name = "yf-cli"
+version = "0.2.0"
+description = "A CLI for Yahoo! Finance data powered by yfinance and Click"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "yf-cli contributors" }]
+requires-python = ">=3.13"
+keywords = ["finance", "yahoo-finance", "stocks", "cli", "yfinance"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "yfinance>=0.2.50",
+    "click>=8.1",
+    "rich>=13.0",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Repository = "https://github.com/example/yf-cli"
+Issues = "https://github.com/example/yf-cli/issues"
+
+[project.scripts]
+yf = "yf_cli.cli:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yf_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.coverage.run]
+source = ["src/yf_cli"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
